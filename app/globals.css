@@ -1,27 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bitter:wght@400;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --radius: 0.25rem;
+
+    /* Light mode - Paper-like warm off-white with navy text */
+    --background: 0.965 0.008 85;
+    --foreground: 0.32 0.12 245;
+    --card: 0.975 0.006 85;
+    --card-foreground: 0.32 0.12 245;
+    --popover: 0.975 0.006 85;
+    --popover-foreground: 0.32 0.12 245;
+    --primary: 0.32 0.12 245;
+    --primary-foreground: 0.965 0.008 85;
+    --secondary: 0.94 0.01 85;
+    --secondary-foreground: 0.32 0.12 245;
+    --muted: 0.92 0.008 85;
+    --muted-foreground: 0.45 0.08 245;
+    --accent: 0.90 0.012 85;
+    --accent-foreground: 0.32 0.12 245;
+    --destructive: 0.577 0.245 27.325;
+    --border: 0.32 0.12 245 / 0.15;
+    --input: 0.32 0.12 245 / 0.15;
+    --ring: 0.32 0.12 245;
+
+    /* Stippled patterns */
+    --stipple-light: radial-gradient(
+      circle at center,
+      oklch(0.965 0.008 85) 1px,
+      transparent 1px
+    );
+    --stipple-dark: radial-gradient(
+      circle at center,
+      oklch(0.32 0.12 245) 1px,
+      transparent 1px
+    );
+  }
+
+  .dark {
+    /* Dark mode - Deep navy with cream text */
+    --background: 0.18 0.06 245;
+    --foreground: 0.92 0.02 85;
+    --card: 0.22 0.07 245;
+    --card-foreground: 0.92 0.02 85;
+    --popover: 0.22 0.07 245;
+    --popover-foreground: 0.92 0.02 85;
+    --primary: 0.75 0.10 245;
+    --primary-foreground: 0.18 0.06 245;
+    --secondary: 0.28 0.06 245;
+    --secondary-foreground: 0.92 0.02 85;
+    --muted: 0.28 0.06 245;
+    --muted-foreground: 0.72 0.08 85;
+    --accent: 0.32 0.07 245;
+    --accent-foreground: 0.92 0.02 85;
+    --destructive: 0.704 0.191 22.216;
+    --border: 0.92 0.02 85 / 0.15;
+    --input: 0.92 0.02 85 / 0.15;
+    --ring: 0.65 0.08 245;
+
+    /* Dark mode stippled patterns */
+    --stipple-light: radial-gradient(
+      circle at center,
+      oklch(0.18 0.06 245) 1px,
+      transparent 1px
+    );
+    --stipple-dark: radial-gradient(
+      circle at center,
+      oklch(0.92 0.02 85) 1px,
+      transparent 1px
+    );
   }
 }
 
-a {
-  text-decoration: underline;
-}
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-nav a {
-  text-decoration: none;
+  html {
+    @apply antialiased;
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    transition: color 0.3s ease;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
 }
 
 .file-title {
